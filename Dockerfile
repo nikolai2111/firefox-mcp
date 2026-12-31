@@ -46,18 +46,24 @@ RUN groupadd -g 1001 -r nodejs && \
 # Change ownership of the app directory
 RUN chown -R nodejs:nodejs /app
 
+RUN npm install --global supergateway@4.5.0
+
 USER nodejs
 
 # Set environment variables
 ENV NODE_ENV=production \
-    RDP_HOST=127.0.0.1 \
-    RDP_PORT=6000 \
     FIREFOX_HEADLESS=true \
-    AUTO_LAUNCH_FIREFOX=false \
     VIEWPORT=1280x720
 
+EXPOSE 5000/tcp
+
 # MCP server runs on stdio (no port exposure needed)
-# If Firefox RDP is needed from outside: EXPOSE 6000
 
 # Start the MCP server
-CMD ["node", "dist/index.js"]
+CMD ["supergateway", \
+     "--stdio", "node /app/dist/index.js", \
+     "--outputTransport", "streamableHttp", \
+     "--stateful", \
+     "--sessionTimeout", "3600000", \
+     "--host", "0.0.0.0", \
+     "--port", "5000"]
