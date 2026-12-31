@@ -9,6 +9,6 @@ services:
       VIEWPORT: "1280x720"
       SUPERGATEWAY_API_KEY: "${SUPERGATEWAY_API_KEY:?Set SUPERGATEWAY_API_KEY in .env}"
     ports:
-      - "127.0.0.1:8000:8000"
+      - "127.0.0.1:5000:5000"
     shm_size: 1gb
     restart: unless-stopped

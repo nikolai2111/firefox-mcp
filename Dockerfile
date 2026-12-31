@@ -39,6 +39,6 @@ ENV NODE_ENV=production \
     FIREFOX_HEADLESS=true \
     VIEWPORT=1280x720
 
-EXPOSE 8000/tcp
+EXPOSE 5000/tcp
 
-CMD ["supergateway", "--stdio", "node /app/dist/index.js", "--outputTransport", "streamableHttp", "--stateful", "--sessionTimeout", "3600000", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["supergateway", "--stdio", "node /app/dist/index.js", "--outputTransport", "streamableHttp", "--stateful", "--sessionTimeout", "3600000", "--host", "0.0.0.0", "--port", "5000"]

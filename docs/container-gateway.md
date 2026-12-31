@@ -11,7 +11,7 @@ ghcr.io/nikolai2111/firefox-mcp-gateway:0.11.2
 ghcr.io/nikolai2111/firefox-mcp-gateway:latest
 ```
 
-The MCP endpoint is `/mcp` on port `8000`. Requests require `Authorization: Bearer <SUPERGATEWAY_API_KEY>`.
+The MCP endpoint is `/mcp` on port `5000`. Requests require `Authorization: Bearer <SUPERGATEWAY_API_KEY>`.
 
 ## Local Compose
 
@@ -21,10 +21,10 @@ Copy `.env.example` to `.env`, set a long random `SUPERGATEWAY_API_KEY`, then ru
 docker compose up --build
 ```
 
-The supplied Compose file binds port 8000 to localhost. If another machine or container needs access, change the host-side binding deliberately and restrict access with the API key and firewall.
+The supplied Compose file binds port 5000 to localhost. If another machine or container needs access, change the host-side binding deliberately and restrict access with the API key and firewall.
 
 ## TrueNAS / OpenCode
 
-Use the published GHCR image in a TrueNAS Custom App and set `SUPERGATEWAY_API_KEY` in the app environment. OpenCode can connect as a remote MCP server at `http://<truenas-host>:8000/mcp` with the same token in a Bearer authorization header. Do not expose this browser-control endpoint to the public internet without an additional access-control layer.
+Use the published GHCR image in a TrueNAS Custom App and set `SUPERGATEWAY_API_KEY` in the app environment. OpenCode can connect as a remote MCP server at `http://<truenas-host>:5000/mcp` with the same token in a Bearer authorization header. Do not expose this browser-control endpoint to the public internet without an additional access-control layer.
 
 The image uses Firefox ESR from the Debian base image. Check the built image's Firefox version against the Firefox MCP requirement (Firefox 153 or newer) when rebuilding.
